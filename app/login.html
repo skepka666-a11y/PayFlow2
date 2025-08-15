@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+
+<script>
+  // Твой конфиг Firebase
+  const firebaseConfig = {
+    apiKey: "AIzaSyD5uMFaEAq_GisN-viwUEs3mhN-nPEcDjA",
+    authDomain: "payflow-auth.firebaseapp.com",
+    projectId: "payflow-auth",
+    appId: "1:820412734805:web:6349df109a83a062a123dc"
+  };
+
+  // Инициализация
+  firebase.initializeApp(firebaseConfig);
+  const auth = firebase.auth();
+
+  // Обработка формы
+  document.getElementById('signupForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const email = e.target.email.value;
+    const password = e.target.password.value;
+
+    auth.createUserWithEmailAndPassword(email, password)
+      .then(() => {
+        alert('Успешно!');
+        window.location.href = 'dashboard.html';
+      })
+      .catch(error => {
+        alert('Ошибка: ' + error.message);
+      });
+  });
+</script>
+  <meta charset="UTF-8" />
+  <title>Вход в PayFlow</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-100 dark:bg-gray-900 text-gray-800 dark:text-white min-h-screen flex items-center justify-center">
+  <div class="bg-white dark:bg-gray-800 p-8 rounded-lg shadow-lg w-full max-w-md">
+    <div class="flex items-center mb-6">
+      <i class="fas fa-bolt text-blue-600 text-2xl mr-2"></i>
+      <span class="text-2xl font-bold">PayFlow</span>
+    </div>
+    <h2 class="text-2xl font-semibold mb-6">Добро пожаловать</h2>
+    <form id="loginForm">
+      <div class="mb-4">
+        <label class="block mb-2 text-sm">Email</label>
+        <input type="email" required class="w-full p-3 border rounded-lg dark:bg-gray-700 dark:border-gray-600">
+      </div>
+      <div class="mb-6">
+        <label class="block mb-2 text-sm">Пароль</label>
+        <input type="password" required class="w-full p-3 border rounded-lg dark:bg-gray-700 dark:border-gray-600">
+      </div>
+      <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-lg">
+        Войти
+      </button>
+    </form>
+    <p class="mt-4 text-center">
+      <a href="signup.html" class="text-blue-600">Нет аккаунта? Зарегистрироваться</a>
+    </p>
+  </div>
+
+  <!-- Подключение Firebase -->
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+  <script>
+    // Замените на ваш конфиг
+    const firebaseConfig = {
+      apiKey: "ВАШ_API_KEY",
+      authDomain: "ваш-проект.firebaseapp.com",
+      projectId: "ваш-проект",
+      appId: "1:..."
+    };
+
+    firebase.initializeApp(firebaseConfig);
+    const auth = firebase.auth();
+
+    // Обработка входа
+    document.getElementById('loginForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = e.target.querySelector('input[type="email"]').value;
+      const password = e.target.querySelector('input[type="password"]').value;
+
+      auth.signInWithEmailAndPassword(email, password)
+        .then(() => {
+          window.location.href = 'dashboard.html';
+        })
+        .catch((error) => {
+          alert('Ошибка входа: ' + error.message);
+        });
+    });
+  </script>
+</body>
+</html>
